@@ -1,0 +1,22 @@
+{
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  },
+  "database": {
+    "rules": "FIREBASE_DATABASE_RULES.json"
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/product/**",
+        "destination": "/product/index.html"
+      }
+    ]
+  }
+}
