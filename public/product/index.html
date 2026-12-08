@@ -1,1 +1,55 @@
-
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUMAYON ELECTRONIC — Product</title>
+<meta name="description" content="HUMAYON ELECTRONIC-এ প্রোডাক্টটি দেখুন এবং অর্ডার করুন।">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HUMAYON ELECTRONIC">
+<meta property="og:title" content="HUMAYON ELECTRONIC — Product">
+<meta property="og:description" content="প্রোডাক্টের বিস্তারিত দেখতে লিংকে ক্লিক করুন।">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08745b">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#26332f;font-family:Arial,'Noto Sans Bengali',sans-serif}
+.wrap{max-width:560px;margin:22px auto;padding:14px}.card{background:#fff;border:1px solid #e1e9e4;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(20,55,38,.09)}
+.brand{font-weight:800;color:#08745b;letter-spacing:.4px;font-size:14px}.media{width:100%;max-height:430px;object-fit:contain;background:#f6f8f6;display:block}.pad{padding:20px}.name{font-size:23px;font-weight:800;line-height:1.4;margin:12px 0}.price{font-size:28px;color:#08745b;font-weight:800}.old{font-size:15px;color:#8b9690;text-decoration:line-through;margin-left:8px}.discount{font-size:13px;color:#08745b;margin-left:7px}.desc{white-space:pre-wrap;line-height:1.65;color:#63716a;margin:14px 0}.meta{font-size:13px;color:#718078;margin-top:8px}.btn{display:block;text-align:center;text-decoration:none;background:#08745b;color:white;padding:15px 12px;border-radius:13px;font-weight:800;margin-top:12px}.btn.alt{background:#edf5ef;color:#08634e;border:1px solid #cfe2d6}.hint{text-align:center;color:#829087;font-size:12px;line-height:1.5;margin:15px 3px 3px}.error{padding:35px 20px;text-align:center;color:#65736c}.gallery{display:flex;gap:8px;overflow:auto;padding:10px 14px}.gallery img{width:82px;height:82px;object-fit:cover;border-radius:10px;border:1px solid #e3e9e5;flex:none}.video{width:100%;max-height:320px;background:#111}.hidden{display:none!important}
+</style>
+</head>
+<body><main class="wrap"><section class="card" id="card"><div id="state" class="error">প্রোডাক্টের তথ্য লোড হচ্ছে…</div><div id="content" class="hidden">
+<img id="hero" class="media hidden" alt="Product image"><div id="gallery" class="gallery hidden"></div><div class="pad"><div class="brand">HUMAYON ELECTRONIC</div><div id="name" class="name"></div><div><span id="price" class="price"></span><span id="old" class="old hidden"></span><span id="discount" class="discount hidden"></span></div><div id="stock" class="meta"></div><p id="description" class="desc"></p><video id="video" class="video hidden" controls playsinline preload="metadata"></video><a id="open" class="btn" href="#">অ্যাপে প্রোডাক্ট খুলুন</a><a id="install" class="btn alt" href="#">HUMAYON ELECTRONIC অ্যাপ ইনস্টল করুন</a><p class="hint" id="hint">অ্যাপ ইনস্টল করার পর লিংকটি আবার খুলুন। Play Store-এ প্রকাশের পর এখান থেকেই ইনস্টল করা যাবে।</p></div></div></section></main>
+<script>
+(function(){
+ 'use strict';
+ var HOST=location.host;
+ var DB='https://new-project-3bf42-default-rtdb.firebaseio.com';
+ var PACKAGE='com.humayonelectronic.app';
+ var parts=location.pathname.split('/').filter(Boolean);
+ var seller=parts.length>1?decodeURIComponent(parts[1]):'';
+ var product=parts.length>2?decodeURIComponent(parts[2]):'';
+ var state=document.getElementById('state'), content=document.getElementById('content');
+ function text(id,value){document.getElementById(id).textContent=value==null?'':String(value);}
+ function showError(message){state.textContent=message;state.classList.remove('hidden');content.classList.add('hidden');}
+ function safeUrl(value){try{var u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+ if(!seller||!product||seller.length>128||product.length>128||seller.indexOf('/')>=0||product.indexOf('/')>=0){showError('প্রোডাক্ট লিংকটি সঠিক নয়।');return;}
+ var canonical=location.origin+'/product/'+encodeURIComponent(seller)+'/'+encodeURIComponent(product);
+ var ref='seller='+encodeURIComponent(seller)+'&product='+encodeURIComponent(product);
+ var play='https://play.google.com/store/apps/details?id='+PACKAGE+'&referrer='+encodeURIComponent(ref);
+ document.getElementById('open').href=canonical;
+ document.getElementById('install').href=play;
+ fetch(DB+'/marketplaceProducts/'+encodeURIComponent(product)+'.json').then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(p){
+   if(!p||String(p.sellerUid||'')!==seller)throw new Error('missing');
+   var name=String(p.name||'HUMAYON ELECTRONIC Product');
+   var desc=String(p.description||'এই প্রোডাক্টটি HUMAYON ELECTRONIC অ্যাপে দেখুন এবং অর্ডার করুন।');
+   var price=Number(p.price)||0, discount=Math.max(0,Math.min(100,Number(p.discount)||0)), finalPrice=Math.round(price*(1-discount/100));
+   text('name',name);text('price','৳'+finalPrice);text('description',desc);
+   text('stock',Number(p.stock)>0?'স্টক: '+Number(p.stock)+' টি':'স্টক তথ্য জানতে অ্যাপে দেখুন');
+   if(discount>0){var old=document.getElementById('old');old.textContent='৳'+Math.round(price);old.classList.remove('hidden');text('discount',Math.round(discount)+'% ছাড়');document.getElementById('discount').classList.remove('hidden');}
+   var hero=safeUrl(p.imageUrl);if(hero){var img=document.getElementById('hero');img.src=hero;img.classList.remove('hidden');}
+   var urls=[];if(Array.isArray(p.imageUrls))urls=p.imageUrls;else if(typeof p.imageUrls==='string'){try{urls=JSON.parse(p.imageUrls);}catch(e){}}
+   var gallery=document.getElementById('gallery');var seen={};urls.forEach(function(u){u=safeUrl(u);if(!u||seen[u]||u===hero)return;seen[u]=true;var im=document.createElement('img');im.src=u;im.alt=name;gallery.appendChild(im);});if(gallery.children.length)gallery.classList.remove('hidden');
+   var video=safeUrl(p.videoUrl);if(video){var v=document.getElementById('video');v.src=video;v.classList.remove('hidden');}
+   document.title=name+' | HUMAYON ELECTRONIC';
+   state.classList.add('hidden');content.classList.remove('hidden');
+ }).catch(function(){showError('দুঃখিত, প্রোডাক্টটি পাওয়া যাচ্ছে না অথবা ইন্টারনেট সংযোগ নেই।');});
+})();
+</script></body></html>
