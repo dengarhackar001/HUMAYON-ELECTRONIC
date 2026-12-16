@@ -24,7 +24,7 @@ h1{font-size:19px;color:#08745b;margin:0 0 12px}p{font-size:14px;line-height:1.7
   if(!/^[A-Za-z0-9_-]{1,128}$/.test(seller)||!/^[A-Za-z0-9_-]{1,128}$/.test(product)){
     document.getElementById('status').textContent='প্রোডাক্ট লিংকটি সঠিক নয়।';return;
   }
-  location.replace('https://humayon-electronic-push.houmaeyondjhoumaeyon.workers.dev/share/product/'
+  location.replace('https://humayon-electronic-push.houmaeyondjhoumaeyon.workers.dev/p/'
     +encodeURIComponent(seller)+'/'+encodeURIComponent(product));
 })();
 </script>
